@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sierpinski Triangle | Josephine's Math & EE Lab</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html">Josephine's Math &amp; EE Lab</a>
+        <p>Interactive Visualizations</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <h3>Mathematics</h3>
+        <ul>
+          <li><a href="sierpinski.html" class="active">Sierpinski Triangle</a></li>
+        </ul>
+
+        <h3>Electrical Engineering</h3>
+        <ul>
+          <li><a href="rc-circuit.html">RC Transient Response</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Panel -->
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <button id="toggleSidebar" class="toggle-btn" aria-label="Toggle Sidebar">
+          ☰ Menu
+        </button>
+      </div>
+
+      <main class="content">
+        <!-- 1. Title -->
+        <header class="page-header">
+          <h1>Sierpinski Triangle</h1>
+        </header>
+
+        <!-- 2. Explanation & Math Analysis -->
+        <section class="analysis-section">
+          <h2>Explanation &amp; Mathematical Analysis</h2>
+          <p>
+            The Sierpinski triangle is a self-similar fractal built by recursively
+            subdividing an equilateral triangle into four smaller triangles and removing
+            the center region.
+          </p>
+          <div class="math-box">
+            <strong>Key Formulas:</strong>
+            <ul>
+              <li>Filled triangles at depth <em>n</em>: N(n) = 3<sup>n</sup></li>
+              <li>Remaining area at depth <em>n</em>: A(n) = A<sub>0</sub> · (3/4)<sup>n</sup></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 3. Visualization Underneath -->
+        <section class="viz-section">
+          <h2>Interactive Visualization</h2>
+          <div class="controls">
+            <label for="depthSlider">Recursion Depth: <span id="depthValue">4</span></label>
+            <input type="range" id="depthSlider" min="0" max="7" value="4" />
+          </div>
+          <div class="canvas-container">
+            <canvas id="vizCanvas" width="600" height="520"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/sierpinski.js"></script>
+</body>
+</html>
