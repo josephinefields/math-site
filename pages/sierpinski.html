@@ -59,17 +59,35 @@
           </div>
         </section>
 
-        <!-- 3. Visualization Underneath -->
-        <section class="viz-section">
-          <h2>Interactive Visualization</h2>
-          <div class="controls">
-            <label for="depthSlider">Recursion Depth: <span id="depthValue">4</span></label>
-            <input type="range" id="depthSlider" min="0" max="7" value="4" />
-          </div>
-          <div class="canvas-container">
-            <canvas id="vizCanvas" width="600" height="520"></canvas>
-          </div>
-        </section>
+		<!-- 3. Visualization Underneath -->
+		<section class="viz-section">
+		  <h2>Interactive Visualization</h2>
+
+		  <div class="controls">
+		    <label for="depthSlider">Recursion Depth: <strong id="depthValue">4</strong></label>
+		    <input type="range" id="depthSlider" min="0" max="8" value="4" />
+
+		    <label for="colorPicker">Fill Color:</label>
+		    <input type="color" id="colorPicker" value="#2563eb" />
+
+		    <button id="resetBtn" class="toggle-btn" type="button">Reset</button>
+		  </div>
+
+		  <!-- Live stats updated dynamically by JS -->
+		  <p class="live-stats">
+		    Filled Triangles: <strong id="triangleCount">81</strong> |
+		    Remaining Area: <strong id="areaPercent">31.64%</strong>
+		  </p>
+
+		  <div class="canvas-container">
+		    <canvas id="vizCanvas" width="600" height="520"></canvas>
+		  </div>
+		</section>
+
+		<!-- Load JS at the bottom so the HTML elements exist first -->
+		<script src="../js/sidebar.js"></script>
+		<script src="../js/sierpinski.js"></script>
+		
       </main>
     </div>
   </div>
