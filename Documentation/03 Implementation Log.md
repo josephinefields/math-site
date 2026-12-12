@@ -9,7 +9,7 @@ To ensure the timely completion of this project, the remaining development and d
 
 ### Phase 2: Core Engine & Initial Architecture (Target: Days 2-3)
 * [ ] Port the recursive math algorithm from Java to JavaScript.
-* [ ] Initialize the HTML5 Canvas context and verify accurate geometric rendering.
+* [ ] Set up the HTML5 Canvas.
 * [ ] Complete [[ADR-001]].
 
 ### Phase 3: User Interface & State Management (Target: Days 4-7)
