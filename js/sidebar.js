@@ -80,4 +80,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const label = btn.textContent.trim() || `sub-${index}`;
     setupMenu(btn, `sub:${label}`, null, list);
   });
+  
+  // Automatically Append Site Footer with Bug Report Link
+   const mainWrapper = document.querySelector(".main-wrapper");
+   if (mainWrapper && !document.querySelector(".site-footer")) {
+     const BUG_FORM_URL = "https://forms.gle/tNrdeexEYPudwyGC9";
+
+     const footer = document.createElement("footer");
+     footer.className = "site-footer";
+     footer.innerHTML = `
+       <span>© 2026 Josephine Fields • Josephine's Math &amp; EE Lab</span>
+       <span>Spot an issue? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
+     `;
+     mainWrapper.appendChild(footer);
+   }
+
 });
+
