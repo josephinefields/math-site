@@ -99,9 +99,27 @@ body {
   border-radius: 6px;
 }
 
+.sub-group {
+	margin-top: 0.25rem;
+}
+
+.dropdown-btn.sub-btn {
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: normal;
+	color: #d1d5db;
+	padding: 0.4rem 0.65rem;
+}
+
 .dropdown-btn:hover {
   color: #ffffff;
   background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dropdown-btn.sub-btn:hover {
+	color: #ffffff;
+	background-color: rgba(255, 255, 255,, 0.08);
 }
 
 .dropdown-btn .arrow {
@@ -125,6 +143,12 @@ body {
 /* Show sub-links when open */
 .dropdown-list.open {
   display: block;
+}
+
+.dropdown-list .dropdown-list {
+	padding-left: 0.85rem;
+	border-left: 1px solid #374151;
+	margin-left: 0.5rem;
 }
 
 /* Main Content Area Next to Sidebar */
