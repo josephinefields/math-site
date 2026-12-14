@@ -4,14 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 1. Main Sidebar Collapse / Expand State
   if (sidebar && toggleBtn) {
-    if (localStorage.getItem("sidebarCollapsed") === "true") {
+    if (sessionStorage.getItem("sidebarCollapsed") === "true") {
       sidebar.classList.add("collapsed");
     }
 
     toggleBtn.addEventListener("click", () => {
       sidebar.classList.toggle("collapsed");
       const isCollapsed = sidebar.classList.contains("collapsed");
-      localStorage.setItem("sidebarCollapsed", isCollapsed);
+      sessionStorage.setItem("sidebarCollapsed", isCollapsed);
     });
   }
 
@@ -29,11 +29,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // 3. Remember Which Dropdowns Were Open Across Page Loads
-  const savedMenus = JSON.parse(localStorage.getItem("openSidebarMenus") || "[]");
+  const savedMenus = JSON.parse(sessionStorage.getItem("openSidebarMenus") || "[]");
   const openSet = new Set(savedMenus);
 
   function saveOpenMenus() {
-    localStorage.setItem("openSidebarMenus", JSON.stringify([...openSet]));
+    sessionStorage.setItem("openSidebarMenus", JSON.stringify([...openSet]));
   }
 
   // Helper to wire up both Top-Level (.arrow-btn) and Nested (.dropdown-btn) menus
