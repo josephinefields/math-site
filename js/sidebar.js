@@ -75,10 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Wire Nested Course Sub-Dropdown Buttons (Recursion & Fractals, MATH 241, etc.)
-  document.querySelectorAll(".dropdown-btn").forEach((btn, index) => {
-    const list = btn.nextElementSibling;
-    const label = btn.textContent.trim() || `sub-${index}`;
-    setupMenu(btn, `sub:${label}`, null, list);
+  document.querySelectorAll(".arrow-btn").forEach((btn, index) => {
+      const navRow = btn.parentElement;
+      const list = navRow ? navRow.nextElementSibling : null;
+      const label = navRow ? navRow.textContent.trim() : `top-${index}`;
+      setupMenu(btn, `top:${label}`, navRow, list);
   });
   
   // Automatically Append Site Footer with Bug Report Link
