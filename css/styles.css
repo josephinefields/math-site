@@ -77,6 +77,48 @@ body {
   color: #ffffff;
 }
 
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown summary {
+  background-color: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none; /* Hides the default arrow in most browsers */
+}
+
+/* Hides the default arrow in Safari/Chrome */
+.dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 16px;
+  color: #1f2937;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover {
+  background-color: #f3f4f6;
+}
+
 /* Main Content Area Next to Sidebar */
 .main-wrapper {
   flex: 1;
