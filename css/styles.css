@@ -78,13 +78,19 @@ body {
 }
 
 .dropdown summary {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: #9ca3af;
-  margin-bottom: 1.5rem;
+  margin: 1.25rem 0 0.5rem;
 }
 
 .dropdown-content a {
-  list-style: none;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin: 1.25rem 0 0.5rem;
 }
 
 /* Main Content Area Next to Sidebar */
