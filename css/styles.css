@@ -75,6 +75,7 @@ body {
 .sidebar-nav a.active {
   background-color: #2563eb;
   color: #ffffff;
+  font-weight: 600;
 }
 
 /* Sidebar Dropdown Sections */
@@ -109,6 +110,7 @@ body {
 
 .nav-header-link.active {
 	background-color: #2563eb;
+	color: #ffffff;
 }
 
 .arrow-btn {
