@@ -1,3 +1,6 @@
+/* ==========================================================================
+   1. Global Reset & Base Typography
+   ========================================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,7 +8,7 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
   color: #1f2937;
   background-color: #f9fafb;
@@ -16,16 +19,18 @@ body {
   min-height: 100vh;
 }
 
-/* Collapsible Left Sidebar */
+/* ==========================================================================
+   2. Collapsible Left Sidebar
+   ========================================================================== */
 .sidebar {
-  width: 280px;
+  width: 275px;
   background-color: #111827;
   color: #f3f4f6;
-  padding: 1.5rem 1.25rem;
+  padding: 1.5rem 1rem;
   flex-shrink: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   transition: width 0.25s ease, padding 0.25s ease;
-  white-space: nowrap;
 }
 
 /* Collapsed State */
@@ -35,108 +40,92 @@ body {
   padding-right: 0;
 }
 
+.sidebar-header {
+  padding: 0 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
 .sidebar-header a {
   color: #ffffff;
   font-size: 1.15rem;
   font-weight: 700;
   text-decoration: none;
   display: block;
+  line-height: 1.3;
 }
 
 .sidebar-header p {
   font-size: 0.85rem;
   color: #9ca3af;
-  margin-bottom: 1.5rem;
+  margin-top: 0.2rem;
 }
 
-.sidebar-nav h3 {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #9ca3af;
-  margin: 1.25rem 0 0.5rem;
-}
-
-.sidebar-nav ul {
-  list-style: none;
-}
-
-.sidebar-nav a {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  color: #d1d5db;
-  text-decoration: none;
-  border-radius: 6px;
-  margin-bottom: 0.25rem;
-  font-size: 0.95rem;
-}
-
-.sidebar-nav a:hover,
-.sidebar-nav a.active {
-  background-color: #2563eb;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* Sidebar Dropdown Sections */
+/* ==========================================================================
+   3. Top-Level Subject Rows (Split Link + Separate Arrow Button)
+   ========================================================================== */
 .nav-group {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .nav-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  border-radius: 6px;
 }
 
 .nav-row:hover {
-	background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .nav-header-link {
-	flex: 1;
-	min-width: 0;
-	color: #9ca3af;
-	font-size: 0.72rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.03rem;
-	line-height: 1.3;
-	text-decoration: none;
-	padding: 0.45rem 0.5rem;
-	border-radius: 6px 0 0 6px;
+  flex: 1;
+  min-width: 0;
+  color: #9ca3af;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  white-space: normal;
+  text-decoration: none;
+  padding: 0.5rem 0.5rem;
+  border-radius: 6px 0 0 6px;
+}
+
+.nav-header-link:hover,
+.nav-header-link.active {
+  color: #ffffff;
 }
 
 .nav-header-link.active {
-	background-color: #2563eb;
-	color: #ffffff;
+  background-color: #2563eb;
 }
 
 .arrow-btn {
-	background: none;
-	border: none;
-	color: #9ca3af;
-	padding: 0.5rem 0.65rem;
-	cursor: pointer;
-	border-radius: 0 6px 6px 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  padding: 0.5rem 0.55rem;
+  cursor: pointer;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .arrow-btn:hover {
-	color: #ffffff;
-	background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
-.arrow-btn .arrow {
-	font-size: 0.9rem;
-	transition: transform 0.2s ease;
-}
-
-.arrow-btn.open .arrow {
-	transform: rotate(90deg);
+/* ==========================================================================
+   4. Nested Course Sub-Dropdowns & Page Links
+   ========================================================================== */
+.sub-group {
+  margin-top: 0.2rem;
 }
 
 .dropdown-btn {
@@ -147,68 +136,100 @@ body {
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.5rem 0.5rem;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.65rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.35;
   cursor: pointer;
   border-radius: 6px;
 }
 
-.sub-group {
-	margin-top: 0.25rem;
-}
-
 .dropdown-btn.sub-btn {
-	font-size: 0.85rem;
-	font-weight: 600;
-	text-transform: none;
-	letter-spacing: normal;
-	color: #d1d5db;
-	padding: 0.4rem 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #d1d5db;
+  padding: 0.45rem 0.65rem;
 }
 
-.dropdown-btn:hover {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
+.dropdown-btn:hover,
 .dropdown-btn.sub-btn:hover {
-	color: #ffffff;
-	background-color: rgba(255, 255, 255,, 0.08);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
-.dropdown-btn .arrow {
-  font-size: 0.9rem;
+/* Consistent Centered Arrow Icons */
+.arrow,
+.dropdown-btn .arrow,
+.arrow-btn .arrow {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  line-height: 1;
   transition: transform 0.2s ease;
 }
 
-/* Rotate arrow when open */
+.arrow-btn.open .arrow,
 .dropdown-btn.open .arrow {
   transform: rotate(90deg);
 }
 
-/* Hide sub-links by default */
+/* Dropdown Lists (Hidden by Default) */
 .dropdown-list {
   list-style: none;
   display: none;
-  padding-left: 0.5rem;
-  margin-top: 0.25rem;
+  padding-left: 0.4rem;
+  margin-top: 0.2rem;
 }
 
-/* Show sub-links when open */
 .dropdown-list.open {
   display: block;
 }
 
+/* Second-Level Nested List Indentation */
 .dropdown-list .dropdown-list {
-	padding-left: 0.85rem;
-	border-left: 1px solid #374151;
-	margin-left: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid #374151;
+  margin-left: 0.5rem;
 }
 
-/* Main Content Area Next to Sidebar */
+/* Individual Page Links */
+.sidebar-nav ul a {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  color: #d1d5db;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-bottom: 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.sidebar-nav ul a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sidebar-nav ul a.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   5. Main Content Panel & Top Bar
+   ========================================================================== */
 .main-wrapper {
   flex: 1;
   display: flex;
@@ -240,7 +261,8 @@ body {
 }
 
 .content {
-  max-width: 900px;
+  max-width: 920px;
+  width: 100%;
   padding: 2rem 2.5rem;
 }
 
@@ -262,6 +284,11 @@ body {
   margin-bottom: 0.75rem;
 }
 
+.analysis-section p {
+  margin-bottom: 0.75rem;
+}
+
+/* Formula / Callout Box */
 .math-box {
   background-color: #ffffff;
   border-left: 4px solid #2563eb;
@@ -276,11 +303,35 @@ body {
   margin-top: 0.5rem;
 }
 
+.math-box a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.math-box a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. Interactive Visualization Controls & Canvas
+   ========================================================================== */
 .controls {
   margin-bottom: 1rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
+}
+
+.controls label {
+  font-size: 0.95rem;
+}
+
+.live-stats {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: #374151;
 }
 
 .canvas-container {
@@ -290,4 +341,34 @@ body {
   padding: 1rem;
   display: inline-block;
   max-width: 100%;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   7. Responsive Layout for Mobile / Narrow Screens
+   ========================================================================== */
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar.collapsed {
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .content {
+    padding: 1.5rem;
+  }
 }
