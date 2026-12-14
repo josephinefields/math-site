@@ -77,20 +77,54 @@ body {
   color: #ffffff;
 }
 
-.dropdown summary {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #9ca3af;
-  margin: 1.25rem 0 0.5rem;
+/* Sidebar Dropdown Sections */
+.nav-group {
+  margin-top: 0.75rem;
 }
 
-.dropdown-content a {
-  font-size: 0.75rem;
+.dropdown-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 0.78rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #9ca3af;
-  margin: 1.25rem 0 0.5rem;
+  padding: 0.5rem 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.dropdown-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dropdown-btn .arrow {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when open */
+.dropdown-btn.open .arrow {
+  transform: rotate(90deg);
+}
+
+/* Hide sub-links by default */
+.dropdown-list {
+  list-style: none;
+  display: none;
+  padding-left: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Show sub-links when open */
+.dropdown-list.open {
+  display: block;
 }
 
 /* Main Content Area Next to Sidebar */
