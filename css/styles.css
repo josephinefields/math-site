@@ -77,8 +77,19 @@ body {
   color: #ffffff;
 }
 
-.dropdown a {
+.dropdown summary {
   font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin: 1.25rem 0 0.5rem;color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dropdown-content a {
+  font-size: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #9ca3af;
