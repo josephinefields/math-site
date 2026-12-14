@@ -82,6 +82,59 @@ body {
   margin-top: 0.75rem;
 }
 
+.nav-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-radius: 6px;
+}
+
+.nav-row:hover {
+	background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-header-link {
+	flex: 1;
+	color: #9ca3af;
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05rem;
+	text-decoration: none;
+	padding: 0.5rem 0.5rem;
+	border-radius: 6px 0 0 6px;
+}
+
+.nav-header-link.active {
+	background-color: #2563eb;
+}
+
+.arrow-btn {
+	background: none;
+	border: none;
+	color: #9ca3af;
+	padding: 0.5rem 0.65rem;
+	cursor: pointer;
+	border-radius: 0 6px 6px 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.arrow-btn:hover {
+	color: #ffffff;
+	background-color: rgba(255, 255, 255, 0.12);
+}
+
+.arrow-btn .arrow {
+	font-size: 0.9rem;
+	transition: transform 0.2s ease;
+}
+
+.arrow-btn.open .arrow {
+	transform: rotate(90deg);
+}
+
 .dropdown-btn {
   width: 100%;
   background: none;

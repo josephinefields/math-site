@@ -15,20 +15,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Category Dropdown Menus
-  const dropdownBtns = document.querySelectorAll(".dropdown-btn");
+  // 2. Top-Level Split Arrow Buttons (for Math / EE / CS headers)
+  const arrowBtns = document.querySelectorAll(".arrow-btn");
 
-  dropdownBtns.forEach((btn) => {
+  arrowBtns.forEach((btn) => {
+    const navRow = btn.parentElement;
+    const list = navRow ? navRow.nextElementSibling : null;
+    if (!list) return;
+
+    // Auto-open if this section's overview link OR any child page is active
+    if (navRow.querySelector("a.active") || list.querySelector("a.active")) {
+      btn.classList.add("open");
+      list.classList.add("open");
+    }
+
+    btn.addEventListener("click", () => {
+      btn.classList.toggle("open");
+      list.classList.toggle("open");
+    });
+  });
+
+  // 3. Nested Course Sub-Dropdown Buttons
+  const subBtns = document.querySelectorAll(".dropdown-btn");
+
+  subBtns.forEach((btn) => {
     const list = btn.nextElementSibling;
     if (!list) return;
 
-    // Automatically open the dropdown if it contains the current active page
     if (list.querySelector("a.active")) {
       btn.classList.add("open");
       list.classList.add("open");
     }
 
-    // Toggle open/closed on click
     btn.addEventListener("click", () => {
       btn.classList.toggle("open");
       list.classList.toggle("open");
