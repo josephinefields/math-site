@@ -77,18 +77,15 @@ body {
   color: #ffffff;
 }
 
-.dropdown-header a {
-  color: #ffffff;
+.dropdown a {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin: 1.25rem 0 0.5rem;color: #ffffff;
   font-size: 1.15rem;
   font-weight: 700;
   text-decoration: none;
-  display: block;
-}
-
-.dropdown-header p {
-  font-size: 0.85rem;
-  color: #9ca3af;
-  margin-bottom: 1.5rem;
 }
 
 /* Main Content Area Next to Sidebar */
