@@ -2,135 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- tells phones and tablets to scale the page to their screen width instead of shrinking it down -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sierpinski Triangle | Josephine's Math & EE Lab</title>
-  <link rel="stylesheet" href="../../css/styles.css" /> <!-- connects the html to css styles sheet -->
+  <link rel="stylesheet" href="../../../css/styles.css" />
 </head>
 <body>
   <div class="app-layout">
-    <!-- Collapsible Left Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <a href="../../index.html">Josephine's Math &amp; EE Lab</a>
-        <p>Interactive Visualizations</p>
-      </div>
+    <aside class="sidebar" id="sidebar"></aside>
 
-	  <nav class="sidebar-nav">
-  		<div class="nav-group">
-  			<div class="nav-row">
-  				<a href="../math.html" class="nav-header-link">Math</a>
-  				<button class="arrow-btn" type="button" aria-label="Toggle Math Menu">
-  					<span class="arrow">➤</span>
-  				</button>
-  			</div>
-  			
-  			<ul class="dropdown-list">
-  				<li>
-  			<div class="nav-group sub-group">
-  				<li>
-  					<div class="nav-group sub-group">
-  						<button class="dropdown-btn sub-btn" type="button">
-  							Recursion & Fractals <span class="arrow">➤</span>
-  						</button>
-  						<ul class="dropdown-list">
-  			    			<li><a href="sierpinski.html">Sierpinski Triangle</a></li>
-  			    		</ul>
-  					</div>
-  				</li>
-  				
-  				<li>
-  					<div class="nav-group sub-group">
-  						<button class="dropdown-btn sub-btn" type="button">
-  							MATH 241 (Vector Calculus) <span class="arrow">➤</span>
-  						</button>
-  						<ul class="dropdown-list">
-  			    			<li><a href="">N/A</a></li>
-  			    		</ul>
-  					</div>
-  				</li>
-  				
-  				<li>
-  					<div class="nav-group sub-group">
-  						<button class="dropdown-btn sub-btn" type="button">
-  							STAT 509 (Statistics For Engineers) <span class="arrow">➤</span>
-  						</button>
-  						<ul class="dropdown-list">
-  			    			<li><a href="">N/A</a></li>
-  			    		</ul>
-  					</div>
-  				</li>
-  			</ul>
-  		</div>
-		
-		<div class="nav-group">
-			<div class="nav-row">
-				<a href="../ee.html" class="nav-header-link">Electrical Engineering</a>
-				<button class="arrow-btn" type="button" aria-label="Toggle EE Menu">
-					<span class="arrow">➤</span>
-				</button>
-			</div>
-			
-			<ul class="dropdown-list">
-				<li>
-					<div class="nav-group sub-group">
-						<button class="dropdown-btn sub-btn" type="button">
-							ELCT Review <span class="arrow">➤</span>
-						</button>
-						<ul class="dropdown-list">
-							<li><a href="../dc-circuits-review/dc-circuits-review.html">DC Circuits Review</a></li>
-							<li><a href="../ac-circuits-review/ac-circuits-review.html">AC Circuits Review</a></li>
-			    		</ul>
-					</div>
-				</li>
-				
-				<li>
-					<div class="nav-group sub-group">
-						<button class="dropdown-btn sub-btn" type="button">
-							ELCT 222 (Signals & Systems) <span class="arrow">➤</span>
-						</button>
-						<ul class="dropdown-list">
-			    			<li><a href="">N/A</a></li>
-			    		</ul>
-					</div>
-				</li>
-			
-				<li>
-					<div class="nav-group sub-group">
-						<button class="dropdown-btn sub-btn" type="button">
-							ELCT 363 (Intro to Microelectronics) <span class="arrow">➤</span>
-						</button>
-						<ul class="dropdown-list">
-			    			<li><a href="">N/A</a></li>
-			    		</ul>
-					</div>
-				</li>
-			</ul>
-		</div>
-  		
-	<div class="nav-group">
-		<div class="nav-row">
-			<a href="../cs.html" class="nav-header-link">Computer Science</a>
-			<button class="arrow-btn" type="button" aria-label="Toggle CS Menu">
-				<span class="arrow">➤</span>
-			</button>
-		</div>	
-			<ul class="dropdown-list">
-				<li>
-					<div class="nav-group sub-group">
-						<button class="dropdown-btn sub-btn" type="button">
-							CSCE 212 <span class="arrow">➤</span>
-						</button>
-						<ul class="dropdown-list">
-							<li><a href="">N/A</a></li>
-		    			</ul>
-					</div>
-				</li>
-			</ul>
-		</div>
-  	</nav>
-</aside>
-
-    <!-- Main Panel -->
     <div class="main-wrapper">
       <div class="top-bar">
         <button id="toggleSidebar" class="toggle-btn" aria-label="Toggle Sidebar">
@@ -139,12 +18,10 @@
       </div>
 
       <main class="content">
-        <!-- 1. Title -->
         <header class="page-header">
           <h1>Sierpinski Triangle</h1>
         </header>
 
-        <!-- 2. Explanation & Math Analysis -->
         <section class="analysis-section">
           <h2>Explanation &amp; Mathematical Analysis</h2>
           <p>
@@ -161,37 +38,32 @@
           </div>
         </section>
 
-		<!-- 3. Visualization Underneath -->
-		<section class="viz-section">
-		  <h2>Interactive Visualization</h2>
+        <section class="viz-section">
+          <h2>Interactive Visualization</h2>
+          <div class="controls">
+            <label for="depthSlider">Recursion Depth: <strong id="depthValue">4</strong></label>
+            <input type="range" id="depthSlider" min="0" max="8" value="4" />
 
-		  <div class="controls">
-		    <label for="depthSlider">Recursion Depth: <strong id="depthValue">4</strong></label>
-		    <input type="range" id="depthSlider" min="0" max="8" value="4" />
+            <label for="colorPicker">Fill Color:</label>
+            <input type="color" id="colorPicker" value="#2563eb" />
 
-		    <label for="colorPicker">Fill Color:</label>
-		    <input type="color" id="colorPicker" value="#2563eb" />
+            <button id="resetBtn" class="toggle-btn" type="button">Reset</button>
+          </div>
 
-		    <button id="resetBtn" class="toggle-btn" type="button">Reset</button>
-		  </div>
+          <p class="live-stats">
+            Filled Triangles: <strong id="triangleCount">81</strong> |
+            Remaining Area: <strong id="areaPercent">31.64%</strong>
+          </p>
 
-		  <!-- Live stats updated dynamically by JS -->
-		  <p class="live-stats">
-		    Filled Triangles: <strong id="triangleCount">81</strong> |
-		    Remaining Area: <strong id="areaPercent">31.64%</strong>
-		  </p>
+          <div class="canvas-container">
+            <canvas id="vizCanvas" width="600" height="520"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
-		  <div class="canvas-container">
-		    <canvas id="vizCanvas" width="600" height="520"></canvas>
-		  </div>
-		</section>
-	    </main>
-	  </div>
-	</div>
-
-	<!-- Load JS at the bottom so the HTML elements exist first -->
-	<script src="../../js/sidebar.js"></script>S
-	<script src="../../js/recursion-fractals/sierpinski.js"></script>
-		
+  <script src="../../../js/sidebar.js"></script>
+  <script src="../../../js/math/recursion-fractals/sierpinski.js"></script>
 </body>
 </html>

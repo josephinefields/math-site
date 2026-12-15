@@ -8,178 +8,9 @@
 </head>
 <body>
   <div class="app-layout">
-    <!-- Collapsible Left Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <a href="index.html">Josephine's Math &amp; EE Lab</a>
-        <p>Interactive Visualizations</p>
-      </div>
+    <!-- Auto-populated by js/sidebar.js -->
+    <aside class="sidebar" id="sidebar"></aside>
 
-      <nav class="sidebar-nav">
-		<div class="nav-group">
-			<div class="nav-row">
-				<a href="pages/math.html" class="nav-header-link">Math</a>
-				<button class="arrow-btn" type="button" aria-label="Toggle Math Menu">
-					<span class="arrow">➤</span>
-				</button>
-			</div>
-			
-			<ul class="dropdown-list">
-				<li>
-					<div class="nav-group sub-group">
-						<div class="nav-row sub-row">
-							<a href="pages/recursion-fractals/recursion-fractals.html" class ="nav-header-link">Recursion & Fractals</a>
-							<button class="arrow-btn" type="button" aria-label="Toggle Recursion & Fractals Menu">
-								<span class="arrow">➤</span>
-							</button>
-						</div>
-					<ul class="dropdown-list">
-		    			<li><a href="pages/recursion-fractals/sierpinski.html">Sierpinski Triangle</a></li>
-		    		</ul>
-				</div>
-			</li>
-				
-				<li>
-					<div class="nav-group sub-group">
-						<div class="nav-row sub-row">
-							<a href="pages/math241.html" class="nav-header-link sub-link"> Math 241 (Vector Calculus)</a>
-							<button class="arrow-btn" type="button" aria-label="Toggle MATH 241 Menu">
-								<span class="arrow">➤</span>
-							</button>
-						</div>
-						<ul class="dropdown-list">
-			    			<li><a href="">N/A</a></li>
-			    		</ul>
-					</div>
-				</li>
-				
-				<li>
-					<div class="nav-group sub-group">
-						<div class="nav-row sub-row">
-							<a href="pages/stat509.html" class="nav-header-link sub-link"> STAT 509 (Statistics For Engineers)</a>
-							<button class="arrow-btn" type="button" aria-label="Toggle STAT 509 Menu">
-								<span class="arrow">➤</span>
-							</button>
-						</div>
-						<ul class="dropdown-list">
-			    			<li><a href="">N/A</a></li>
-			    		</ul>
-					</div>
-				</li>
-			</ul>
-		</div>
-		
-		<div class="nav-group">
-			<div class="nav-row">
-				<a href="pages/ee.html" class="nav-header-link">Electrical Engineering</a>
-				<button class="arrow-btn" type="button" aria-label="Toggle EE Menu">
-					<span class="arrow">➤</span>
-				</button>
-			</div>
-			
-			<ul class="dropdown-list">
-				<li>
-					<div class="nav-group sub-group">
-						<div class="nav-row sub-row">
-							<a href="pages/recursion-fractals/recursion-fractals.html" class ="nav-header-link">ELCT Review</a>
-							<button class="arrow-btn" type="button" aria-label="Toggle ELCT Review Menu">
-								<span class="arrow">➤</span>
-							</button>
-						</div>
-			<ul class="dropdown-list">
-				<li>
-					<div class="nav-row sub-row">
-						<a href="pages/recursion-fractals/recursion-fractals.html" class ="nav-header-link">DC Circuits Review</a>
-						<button class="arrow-btn" type="button" aria-label="Toggle DC Circuits Review Menu">
-							<span class="arrow">➤</span>
-						</button>
-					</div>
-			    </ul>
-			</div>
-			
-			<ul class="dropdown-list">
-				<li>
-					<div class="nav-row sub-row">
-						<a href="pages/recursion-fractals/recursion-fractals.html" class ="nav-header-link">AC Circuits Review</a>
-						<button class="arrow-btn" type="button" aria-label="Toggle AC Circuits Review Menu">
-							<span class="arrow">➤</span>
-						</button>
-					</div>
-			    </ul>
-			</div>
-		</li>
-				
-				
-		
-		<div class="nav-group">
-			<div class="nav-row">
-				<a href="pages/ee.html" class="nav-header-link">Electrical Engineering</a>
-				<button class="arrow-btn" type="button" aria-label="Toggle EE Menu">
-					<span class="arrow">➤</span>
-				</button>
-			</div>
-			
-			<ul class="dropdown-list">
-				<li>
-					<div class="nav-group sub-group">
-						<button class="dropdown-btn sub-btn" type="button">
-							ELCT Review <span class="arrow">➤</span>
-						</button>
-						<ul class="dropdown-list">
-							<li><a href="pages/dc-circuits-review/dc-circuits-review.html">DC Circuits Review</a></li>
-							<li><a href="pages/ac-circuits-review/ac-circuits-review.html">AC Circuits Review</a></li>
-			    		</ul>
-					</div>
-				</li>
-				
-				<li>
-					<div class="nav-group sub-group">
-						<button class="dropdown-btn sub-btn" type="button">
-							ELCT 222 (Signals & Systems) <span class="arrow">➤</span>
-						</button>
-						<ul class="dropdown-list">
-							<li><a href="">N/A</a></li>
-			    		</ul>
-					</div>
-				</li>
-				
-				<li>
-					<div class="nav-group sub-group">
-						<button class="dropdown-btn sub-btn" type="button">
-							ELCT 363 (Intro to Microelectronics) <span class="arrow">➤</span>
-						</button>
-						<ul class="dropdown-list">
-			    			<li><a href="">N/A</a></li>
-			    		</ul>
-					</div>
-				</li>
-			</ul>
-		</div>
-		
-		<div class="nav-group">
-			<div class="nav-row">
-				<a href="pages/cs.html" class="nav-header-link"> Computer Science</a>
-				<button class="arrow-btn" type="button" aria-label="Toggle CS Menu">
-					<span class="arrow">➤</span>
-				</button>
-			</div>
-				<ul class="dropdown-list">
-					<li>
-						<div class="nav-group sub-group">
-							<button class="dropdown-btn sub-btn" type="button">
-								CSCE 212 (Intro to Computer Architecture) <span class="arrow">➤</span>
-							</button>
-							<ul class="dropdown-list">
-				    			<li><a href="">N/A</a></li>
-				    		</ul>
-						</div>
-					</li>
-				</ul>
-			</div>
-		</nav>
-	</aside>
-
-    <!-- Main Panel -->
     <div class="main-wrapper">
       <div class="top-bar">
         <button id="toggleSidebar" class="toggle-btn" aria-label="Toggle Sidebar">
@@ -195,10 +26,16 @@
         <section class="analysis-section">
           <h2>About This Project</h2>
           <p>
-            Select a topic from the sidebar on the left to explore interactive visualizations
-            covering calculus, recursion, and electrical circuits. Each page includes the
-            mathematical analysis alongside real-time controls.
+            Select a subject or course from the sidebar on the left to explore interactive
+            visualizations covering calculus, recursion, computer architecture, and electrical circuits.
           </p>
+
+          <div class="math-box">
+            <strong>Available Visualizations:</strong>
+            <ul>
+              <li><a href="pages/math/recursion-fractals/sierpinski.html">Sierpinski Triangle</a> — Recursive fractal geometry and area decay.</li>
+            </ul>
+          </div>
         </section>
       </main>
     </div>

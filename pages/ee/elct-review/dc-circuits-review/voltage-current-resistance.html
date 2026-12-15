@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voltage Dividers & Loading | Josephine's Math & EE Lab</title>
+  <link rel="stylesheet" href="../../../../css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <button id="toggleSidebar" class="toggle-btn" aria-label="Toggle Sidebar">
+          ☰ Menu
+        </button>
+      </div>
+
+      <main class="content">
+        <header class="page-header">
+          <h1>Voltage Dividers &amp; Loading</h1>
+        </header>
+
+        <section class="analysis-section">
+          <h2>Explanation &amp; Circuit Analysis</h2>
+          <p>
+            A resistive voltage divider scales an input voltage down to a fraction determined
+            by the ratio of two series resistors—provided any attached load has much higher impedance.
+          </p>
+          <div class="math-box">
+            <strong>Key Formulas:</strong>
+            <ul>
+              <li>Unloaded Output: V<sub>out</sub> = V<sub>in</sub> · [R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)]</li>
+              <li>Loaded Output: R<sub>eq</sub> = (R<sub>2</sub> · R<sub>L</sub>) / (R<sub>2</sub> + R<sub>L</sub>)</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="viz-section">
+          <h2>Interactive Visualization</h2>
+          <div class="controls">
+            <!-- Sliders go here -->
+          </div>
+          <div class="canvas-container">
+            <canvas id="vizCanvas" width="650" height="400"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../../js/sidebar.js"></script>
+  <script src="../../../../js/ee/elct-review/dc-circuits-review/voltage-dividers.js"></script>
+</body>
+</html>
