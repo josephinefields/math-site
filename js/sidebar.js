@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. Auto-Inject Site Footer with Bug Report Link
   const mainWrapper = document.querySelector(".main-wrapper");
   if (mainWrapper && !document.querySelector(".site-footer")) {
-    const BUG_FORM_URL = "https://forms.gle"; // Replace with your Google Form URL
+    const BUG_FORM_URL = "https://forms.gle/N1ndp99Sf9Pm6tS96";
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML = `
