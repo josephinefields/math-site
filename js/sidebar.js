@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const scriptSrc = sidebarScript ? sidebarScript.getAttribute("src") : "js/sidebar.js";
   const rootPrefix = scriptSrc.replace(/js\/sidebar\.js.*$/, "");
 
-  // 2. Site Map
+  // 2. Complete Site Map
   const NAV_TREE = [
     {
       title: "Math",
@@ -46,12 +46,114 @@ document.addEventListener("DOMContentLoaded", () => {
             {
               title: "DC Circuits Review",
               href: "pages/ee/elct-review/dc-circuits-review.html",
-              children: []
+              children: [
+                {
+                  title: "Voltage, Current & Resistance",
+                  href: "pages/ee/elct-review/dc-circuits-review/voltage-current-resistance.html",
+                  children: []
+                },
+                {
+                  title: "Power & Energy",
+                  href: "pages/ee/elct-review/dc-circuits-review/power-energy.html",
+                  children: []
+                },
+                {
+                  title: "KCL & KVL",
+                  href: "pages/ee/elct-review/dc-circuits-review/kcl-kvl.html",
+                  children: []
+                },
+                {
+                  title: "Voltage Dividers & Loading",
+                  href: "pages/ee/elct-review/dc-circuits-review/voltage-dividers.html",
+                  children: []
+                },
+                {
+                  title: "Current Dividers",
+                  href: "pages/ee/elct-review/dc-circuits-review/current-dividers.html",
+                  children: []
+                },
+                {
+                  title: "Node-Voltage & Mesh Analysis",
+                  href: "pages/ee/elct-review/dc-circuits-review/node-mesh-analysis.html",
+                  children: []
+                },
+                {
+                  title: "Dependent Sources & Impedance",
+                  href: "pages/ee/elct-review/dc-circuits-review/dependent-sources-impedance.html",
+                  children: []
+                },
+                {
+                  title: "Thévenin & Norton Equivalents",
+                  href: "pages/ee/elct-review/dc-circuits-review/thevenin-norton.html",
+                  children: []
+                },
+                {
+                  title: "Capacitors & Inductors",
+                  href: "pages/ee/elct-review/dc-circuits-review/capacitors-inductors.html",
+                  children: []
+                },
+                {
+                  title: "RC & RL Step Response",
+                  href: "pages/ee/elct-review/dc-circuits-review/rc-rl-transients.html",
+                  children: []
+                },
+                {
+                  title: "Impedance & Reactance",
+                  href: "pages/ee/elct-review/dc-circuits-review/impedance-reactance.html",
+                  children: []
+                }
+              ]
             },
             {
               title: "AC Circuits Review",
               href: "pages/ee/elct-review/ac-circuits-review.html",
-              children: []
+              children: [
+                {
+                  title: "Sinusoids, Phase & RMS",
+                  href: "pages/ee/elct-review/ac-circuits-review/sinusoids-rms.html",
+                  children: []
+                },
+                {
+                  title: "Phasors & Complex Impedance",
+                  href: "pages/ee/elct-review/ac-circuits-review/phasors-impedance.html",
+                  children: []
+                },
+                {
+                  title: "AC Circuit Analysis",
+                  href: "pages/ee/elct-review/ac-circuits-review/ac-circuit-analysis.html",
+                  children: []
+                },
+                {
+                  title: "Passive RC & RL Filters",
+                  href: "pages/ee/elct-review/ac-circuits-review/passive-rc-rl-filters.html",
+                  children: []
+                },
+                {
+                  title: "Bode Plots (Magnitude & Phase)",
+                  href: "pages/ee/elct-review/ac-circuits-review/bode-plots.html",
+                  children: []
+                },
+                {
+                  title: "RLC Resonance & Quality Factor",
+                  href: "pages/ee/elct-review/ac-circuits-review/rlc-resonance.html",
+                  children: []
+                },
+                {
+                  title: "AC Power & Power Factor",
+                  href: "pages/ee/elct-review/ac-circuits-review/ac-power.html",
+                  children: []
+                },
+                {
+                  title: "Coupled Circuits & Transformers",
+                  href: "pages/ee/elct-review/ac-circuits-review/transformers.html",
+                  children: []
+                },
+                {
+                  title: "Rectifiers & Ripple Filtering",
+                  href: "pages/ee/elct-review/ac-circuits-review/rectifiers-ripple.html",
+                  children: []
+                }
+              ]
             }
           ]
         },
@@ -158,104 +260,104 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Dropdown Toggles & Session Memory
-  const savedMenus = JSON.parse(sessionStorage.getItem("openSidebarMenus") || "[]");
-  const openSet = new Set(savedMenus);
+    // 5. Dropdown Toggles & Session Memory
+    const savedMenus = JSON.parse(sessionStorage.getItem("openSidebarMenus") || "[]");
+    const openSet = new Set(savedMenus);
 
-  function saveOpenMenus() {
-    sessionStorage.setItem("openSidebarMenus", JSON.stringify([...openSet]));
-  }
+    function saveOpenMenus() {
+      sessionStorage.setItem("openSidebarMenus", JSON.stringify([...openSet]));
+    }
 
-  function restoreSessionMenus() {
+    function restoreSessionMenus() {
+      document.querySelectorAll(".arrow-btn").forEach((btn, index) => {
+        const navRow = btn.parentElement;
+        const list = navRow ? navRow.nextElementSibling : null;
+        if (!list) return;
+
+        const menuKey = navRow.querySelector("a")?.getAttribute("data-page-path") || `menu-${index}`;
+        const hasActiveLink = navRow.querySelector("a.active") || list.querySelector("a.active");
+
+        const shouldOpen = openSet.has(menuKey) || hasActiveLink;
+        btn.classList.toggle("open", !!shouldOpen);
+        list.classList.toggle("open", !!shouldOpen);
+        if (shouldOpen) {
+          openSet.add(menuKey);
+        }
+      });
+      saveOpenMenus();
+    }
+
     document.querySelectorAll(".arrow-btn").forEach((btn, index) => {
       const navRow = btn.parentElement;
       const list = navRow ? navRow.nextElementSibling : null;
       if (!list) return;
 
       const menuKey = navRow.querySelector("a")?.getAttribute("data-page-path") || `menu-${index}`;
-      const hasActiveLink = navRow.querySelector("a.active") || list.querySelector("a.active");
 
-      const shouldOpen = openSet.has(menuKey) || hasActiveLink;
-      btn.classList.toggle("open", !!shouldOpen);
-      list.classList.toggle("open", !!shouldOpen);
-      if (shouldOpen) {
-        openSet.add(menuKey);
-      }
-    });
-    saveOpenMenus();
-  }
+      btn.addEventListener("click", () => {
+        const isNowOpen = btn.classList.toggle("open");
+        list.classList.toggle("open", isNowOpen);
 
-  document.querySelectorAll(".arrow-btn").forEach((btn, index) => {
-    const navRow = btn.parentElement;
-    const list = navRow ? navRow.nextElementSibling : null;
-    if (!list) return;
-
-    const menuKey = navRow.querySelector("a")?.getAttribute("data-page-path") || `menu-${index}`;
-
-    btn.addEventListener("click", () => {
-      const isNowOpen = btn.classList.toggle("open");
-      list.classList.toggle("open", isNowOpen);
-
-      if (isNowOpen) {
-        openSet.add(menuKey);
-      } else {
-        openSet.delete(menuKey);
-      }
-      saveOpenMenus();
-    });
-  });
-
-  restoreSessionMenus();
-
-  // 6. Index All Page Contents for Full-Text Search (Cached per Session)
-  const pageTextIndex = JSON.parse(sessionStorage.getItem("sitePageTextIndex") || "{}");
-
-  function collectAllPaths(nodes, list = []) {
-    nodes.forEach((n) => {
-      if (n.href) list.push(n.href);
-      if (n.children && n.children.length > 0) collectAllPaths(n.children, list);
-    });
-    return list;
-  }
-
-  async function buildSearchIndex() {
-    if (!window.location.protocol.startsWith("http")) return;
-
-    const allPaths = collectAllPaths(NAV_TREE);
-    let updated = false;
-
-    await Promise.all(
-      allPaths.map(async (relPath) => {
-        if (pageTextIndex[relPath]) return;
-        try {
-          const response = await fetch(`${rootPrefix}${relPath}`);
-          if (!response.ok) return;
-          const html = await response.text();
-          const doc = new DOMParser().parseFromString(html, "text/html");
-          const mainEl = doc.querySelector("main") || doc.body;
-          pageTextIndex[relPath] = mainEl.textContent.replace(/\s+/g, " ").trim();
-          updated = true;
-        } catch (err) {
-          // Ignore individual fetch errors silently
+        if (isNowOpen) {
+          openSet.add(menuKey);
+        } else {
+          openSet.delete(menuKey);
         }
-      })
-    );
+        saveOpenMenus();
+      });
+    });
 
-    if (updated) {
-      sessionStorage.setItem("sitePageTextIndex", JSON.stringify(pageTextIndex));
+    restoreSessionMenus();
+
+    // 6. Index All Page Contents for Full-Text Search (Cached per Session)
+    const pageTextIndex = JSON.parse(sessionStorage.getItem("sitePageTextIndex") || "{}");
+
+    function collectAllPaths(nodes, list = []) {
+      nodes.forEach((n) => {
+        if (n.href) list.push(n.href);
+        if (n.children && n.children.length > 0) collectAllPaths(n.children, list);
+      });
+      return list;
     }
-  }
 
-  const currentMain = document.querySelector("main");
-  const activeLink = document.querySelector("#sidebarNav a.active");
-  if (currentMain && activeLink) {
-    const activeRelPath = activeLink.getAttribute("data-page-path");
-    if (activeRelPath) {
-      pageTextIndex[activeRelPath] = currentMain.textContent.replace(/\s+/g, " ").trim();
+    async function buildSearchIndex() {
+      if (!window.location.protocol.startsWith("http")) return;
+
+      const allPaths = collectAllPaths(NAV_TREE);
+      let updated = false;
+
+      await Promise.all(
+        allPaths.map(async (relPath) => {
+          if (pageTextIndex[relPath]) return;
+          try {
+            const response = await fetch(`${rootPrefix}${relPath}`);
+            if (!response.ok) return;
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const mainEl = doc.querySelector("main") || doc.body;
+            pageTextIndex[relPath] = mainEl.textContent.replace(/\s+/g, " ").trim();
+            updated = true;
+          } catch (err) {
+            // Ignore individual fetch errors silently
+          }
+        })
+      );
+
+      if (updated) {
+        sessionStorage.setItem("sitePageTextIndex", JSON.stringify(pageTextIndex));
+      }
     }
-  }
 
-  buildSearchIndex();
+    const currentMain = document.querySelector("main");
+    const activeLink = document.querySelector("#sidebarNav a.active");
+    if (currentMain && activeLink) {
+      const activeRelPath = activeLink.getAttribute("data-page-path");
+      if (activeRelPath) {
+        pageTextIndex[activeRelPath] = currentMain.textContent.replace(/\s+/g, " ").trim();
+      }
+    }
+
+    buildSearchIndex();
 
     // 7. Live Full-Site Ctrl+F Search Filter
     const searchInput = document.getElementById("sidebarSearchInput");
@@ -387,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 9. Auto-Inject Site Footer
     const mainWrapper = document.querySelector(".main-wrapper");
     if (mainWrapper && !document.querySelector(".site-footer")) {
-      const BUG_FORM_URL = "https://forms.gle/9Fc48bia9FnGJhbPA";
+      const BUG_FORM_URL = "https://forms.gle/rYGKTF2dfpdTroAc6";
       const footer = document.createElement("footer");
       footer.className = "site-footer";
       footer.innerHTML = `
