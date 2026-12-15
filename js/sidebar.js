@@ -387,12 +387,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // 9. Auto-Inject Site Footer
     const mainWrapper = document.querySelector(".main-wrapper");
     if (mainWrapper && !document.querySelector(".site-footer")) {
-      const BUG_FORM_URL = "https://forms.gle";
+      const BUG_FORM_URL = "https://forms.gle/9Fc48bia9FnGJhbPA";
       const footer = document.createElement("footer");
       footer.className = "site-footer";
       footer.innerHTML = `
         <span>© 2026 Josephine Fields • Josephine's Math &amp; EE Lab</span>
-        <span>Spot a typo or bug? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
+        <span>Spot an issue? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
       `;
       mainWrapper.appendChild(footer);
     }
