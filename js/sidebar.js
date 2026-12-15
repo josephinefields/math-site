@@ -1,11 +1,10 @@
-//test
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Auto-detect folder depth
   const sidebarScript = document.querySelector('script[src*="sidebar.js"]');
   const scriptSrc = sidebarScript ? sidebarScript.getAttribute("src") : "js/sidebar.js";
   const rootPrefix = scriptSrc.replace(/js\/sidebar\.js.*$/, "");
 
-  // 2. Complete Site Map
+  // 2. Complete Site Map (Includes all 11 DC & 9 AC pages)
   const NAV_TREE = [
     {
       title: "Math",
@@ -29,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
           children: []
         },
         {
-          title: "STAT 509 (Statistics For Engineers)",
+          title: "STAT 509 (Statistics)",
           href: "pages/math/stat509/stat509.html",
           children: []
         }
@@ -164,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
           children: []
         },
         {
-          title: "ELCT 363 (Intro to Microelectronics)",
+          title: "ELCT 363 (Microelectronics)",
           href: "pages/ee/elct363/elct363.html",
           children: []
         }
@@ -176,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
       isTopLevel: true,
       children: [
         {
-          title: "CSCE 212 (Intro to Computer Architecture)",
+          title: "CSCE 212 (Computer Architecture)",
           href: "pages/cs/csce212/csce212.html",
           children: []
         }
