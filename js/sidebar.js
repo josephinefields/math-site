@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
           return `
             <div class="${groupClass}" data-nav-item>
               <div class="${rowClass}">
-                <a href="${fullHref}" class="${linkClass}" data-title="${node.title}">${node.title}</a>
+                <a href="${fullHref}" class="${linkClass}" data-title="${node.title}" data-page-path="${node.href}">${node.title}</a>
                 <button class="arrow-btn" type="button" aria-label="Toggle ${node.title} Menu">
                   <span class="arrow">▸</span>
                 </button>
@@ -117,13 +117,13 @@ document.addEventListener("DOMContentLoaded", () => {
           return `
             <div class="${groupClass}" data-nav-item>
               <div class="${rowClass}">
-                <a href="${fullHref}" class="${linkClass}" data-title="${node.title}">${node.title}</a>
+                <a href="${fullHref}" class="${linkClass}" data-title="${node.title}" data-page-path="${node.href}">${node.title}</a>
               </div>
             </div>
           `;
         }
 
-        return `<a href="${fullHref}" class="${isActive ? "active" : ""}" data-title="${node.title}">${node.title}</a>`;
+        return `<a href="${fullHref}" class="${isActive ? "active" : ""}" data-title="${node.title}" data-page-path="${node.href}">${node.title}</a>`;
       })
       .join("");
   }
@@ -135,13 +135,13 @@ document.addEventListener("DOMContentLoaded", () => {
         <p>Interactive Visualizations</p>
       </div>
       <div class="sidebar-search">
-        <input type="text" id="sidebarSearchInput" placeholder="Search topics (Ctrl+F style)..." autocomplete="off" />
+        <input type="text" id="sidebarSearchInput" placeholder="Search all pages & topics..." autocomplete="off" />
         <button type="button" id="clearSearchBtn" class="clear-search" title="Clear search">✕</button>
       </div>
       <nav class="sidebar-nav" id="sidebarNav">
         ${renderNodes(NAV_TREE)}
       </nav>
-      <p id="noResultsMsg" class="no-results" style="display: none;">No matching topics found.</p>
+      <p id="noResultsMsg" class="no-results" style="display: none;">No matching pages or text found.</p>
     `;
   }
 
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const list = navRow ? navRow.nextElementSibling : null;
       if (!list) return;
 
-      const menuKey = navRow.querySelector("a")?.getAttribute("href") || `menu-${index}`;
+      const menuKey = navRow.querySelector("a")?.getAttribute("data-page-path") || `menu-${index}`;
       const hasActiveLink = navRow.querySelector("a.active") || list.querySelector("a.active");
 
       const shouldOpen = openSet.has(menuKey) || hasActiveLink;
@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const list = navRow ? navRow.nextElementSibling : null;
     if (!list) return;
 
-    const menuKey = navRow.querySelector("a")?.getAttribute("href") || `menu-${index}`;
+    const menuKey = navRow.querySelector("a")?.getAttribute("data-page-path") || `menu-${index}`;
 
     btn.addEventListener("click", () => {
       const isNowOpen = btn.classList.toggle("open");
@@ -207,87 +207,193 @@ document.addEventListener("DOMContentLoaded", () => {
 
   restoreSessionMenus();
 
-  // 6. Live Ctrl+F Style Search Filter
-  const searchInput = document.getElementById("sidebarSearchInput");
-  const clearSearchBtn = document.getElementById("clearSearchBtn");
-  const noResultsMsg = document.getElementById("noResultsMsg");
+  // 6. Index All Page Contents for Full-Text Search (Cached per Session)
+  const pageTextIndex = JSON.parse(sessionStorage.getItem("sitePageTextIndex") || "{}");
 
-  function escapeRegExp(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  function collectAllPaths(nodes, list = []) {
+    nodes.forEach((n) => {
+      if (n.href) list.push(n.href);
+      if (n.children && n.children.length > 0) collectAllPaths(n.children, list);
+    });
+    return list;
   }
 
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim();
-      const lowerQuery = query.toLowerCase();
-      clearSearchBtn.style.display = query ? "block" : "none";
+  async function buildSearchIndex() {
+    if (!window.location.protocol.startsWith("http")) return;
 
-      const allLinks = document.querySelectorAll("#sidebarNav a[data-title]");
-      const allItems = document.querySelectorAll("#sidebarNav [data-nav-item]");
+    const allPaths = collectAllPaths(NAV_TREE);
+    let updated = false;
 
-      if (!query) {
-        allLinks.forEach((link) => {
-          link.innerHTML = link.getAttribute("data-title");
-        });
+    await Promise.all(
+      allPaths.map(async (relPath) => {
+        if (pageTextIndex[relPath]) return;
+        try {
+          const response = await fetch(`${rootPrefix}${relPath}`);
+          if (!response.ok) return;
+          const html = await response.text();
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const mainEl = doc.querySelector("main") || doc.body;
+          pageTextIndex[relPath] = mainEl.textContent.replace(/\s+/g, " ").trim();
+          updated = true;
+        } catch (err) {
+          // Ignore individual fetch errors silently
+        }
+      })
+    );
+
+    if (updated) {
+      sessionStorage.setItem("sitePageTextIndex", JSON.stringify(pageTextIndex));
+    }
+  }
+
+  const currentMain = document.querySelector("main");
+  const activeLink = document.querySelector("#sidebarNav a.active");
+  if (currentMain && activeLink) {
+    const activeRelPath = activeLink.getAttribute("data-page-path");
+    if (activeRelPath) {
+      pageTextIndex[activeRelPath] = currentMain.textContent.replace(/\s+/g, " ").trim();
+    }
+  }
+
+  buildSearchIndex();
+
+    // 7. Live Full-Site Ctrl+F Search Filter
+    const searchInput = document.getElementById("sidebarSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const noResultsMsg = document.getElementById("noResultsMsg");
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", async () => {
+        const query = searchInput.value.trim();
+        const lowerQuery = query.toLowerCase();
+        clearSearchBtn.style.display = query ? "block" : "none";
+
+        const allLinks = document.querySelectorAll("#sidebarNav a[data-title]");
+        const allItems = document.querySelectorAll("#sidebarNav [data-nav-item]");
+
+        if (!query) {
+          allLinks.forEach((link) => {
+            const title = link.getAttribute("data-title");
+            const pagePath = link.getAttribute("data-page-path");
+            link.innerHTML = title;
+            link.setAttribute("href", `${rootPrefix}${pagePath}`);
+          });
+          allItems.forEach((item) => {
+            item.style.display = "";
+          });
+          noResultsMsg.style.display = "none";
+          restoreSessionMenus();
+          return;
+        }
+
+        if (Object.keys(pageTextIndex).length <= 1) {
+          await buildSearchIndex();
+        }
+
         allItems.forEach((item) => {
-          item.style.display = "";
+          item.style.display = "none";
         });
-        noResultsMsg.style.display = "none";
-        restoreSessionMenus();
-        return;
-      }
 
-      allItems.forEach((item) => {
-        item.style.display = "none";
+        let matchCount = 0;
+        const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
+
+        allLinks.forEach((link) => {
+          const originalTitle = link.getAttribute("data-title");
+          const pagePath = link.getAttribute("data-page-path");
+          const bodyText = pageTextIndex[pagePath] || "";
+
+          const titleMatches = originalTitle.toLowerCase().includes(lowerQuery);
+          const contentMatches = bodyText.toLowerCase().includes(lowerQuery);
+
+          if (titleMatches || contentMatches) {
+            matchCount++;
+
+            let labelHtml = titleMatches
+              ? originalTitle.replace(regex, `<mark class="search-mark">$1</mark>`)
+              : originalTitle;
+
+            if (contentMatches && !titleMatches) {
+              labelHtml += ` <span class="content-match-badge">in page</span>`;
+            }
+
+            link.innerHTML = labelHtml;
+            link.setAttribute("href", `${rootPrefix}${pagePath}?q=${encodeURIComponent(query)}`);
+
+            let parent = link.parentElement;
+            while (parent && parent.id !== "sidebarNav") {
+              if (parent.hasAttribute("data-nav-item")) {
+                parent.style.display = "";
+              }
+              if (parent.classList.contains("dropdown-list")) {
+                parent.classList.add("open");
+                const prevRow = parent.previousElementSibling;
+                const arrowBtn = prevRow ? prevRow.querySelector(".arrow-btn") : null;
+                if (arrowBtn) arrowBtn.classList.add("open");
+              }
+              parent = parent.parentElement;
+            }
+          } else {
+            link.innerHTML = originalTitle;
+            link.setAttribute("href", `${rootPrefix}${pagePath}`);
+          }
+        });
+
+        noResultsMsg.style.display = matchCount === 0 ? "block" : "none";
       });
 
-      let matchCount = 0;
-      const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input"));
+        searchInput.focus();
+      });
+    }
 
-      allLinks.forEach((link) => {
-        const originalTitle = link.getAttribute("data-title");
-        if (originalTitle.toLowerCase().includes(lowerQuery)) {
-          matchCount++;
-          link.innerHTML = originalTitle.replace(regex, `<mark class="search-mark">$1</mark>`);
+    // 8. Highlight Searched Word Inside Main Content When Arriving From Search (?q=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const highlightTerm = urlParams.get("q");
+    if (highlightTerm && currentMain) {
+      const walker = document.createTreeWalker(currentMain, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && !["SCRIPT", "STYLE"].includes(node.parentElement.tagName)) {
+          textNodes.push(node);
+        }
+      }
 
-          let parent = link.parentElement;
-          while (parent && parent.id !== "sidebarNav") {
-            if (parent.hasAttribute("data-nav-item")) {
-              parent.style.display = "";
-            }
-            if (parent.classList.contains("dropdown-list")) {
-              parent.classList.add("open");
-              const prevRow = parent.previousElementSibling;
-              const arrowBtn = prevRow ? prevRow.querySelector(".arrow-btn") : null;
-              if (arrowBtn) arrowBtn.classList.add("open");
-            }
-            parent = parent.parentElement;
+      const regex = new RegExp(`(${escapeRegExp(highlightTerm)})`, "gi");
+      let firstMatchEl = null;
+
+      textNodes.forEach((textNode) => {
+        if (regex.test(textNode.nodeValue)) {
+          const span = document.createElement("span");
+          span.innerHTML = textNode.nodeValue.replace(regex, `<mark class="page-search-mark">$1</mark>`);
+          textNode.parentNode.replaceChild(span, textNode);
+          if (!firstMatchEl) {
+            firstMatchEl = span.querySelector(".page-search-mark");
           }
-        } else {
-          link.innerHTML = originalTitle;
         }
       });
 
-      noResultsMsg.style.display = matchCount === 0 ? "block" : "none";
-    });
+      if (firstMatchEl) {
+        firstMatchEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
 
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchInput.dispatchEvent(new Event("input"));
-      searchInput.focus();
-    });
-  }
-
-  // 7. Auto-Inject Site Footer
-  const mainWrapper = document.querySelector(".main-wrapper");
-  if (mainWrapper && !document.querySelector(".site-footer")) {
-    const BUG_FORM_URL = "https://forms.gle/yg96Gfj4rpz6yGvq7";
-    const footer = document.createElement("footer");
-    footer.className = "site-footer";
-    footer.innerHTML = `
-      <span>© 2026 Josephine Fields • Josephine's Math &amp; EE Lab</span>
-      <span>Spot an issue? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
-    `;
-    mainWrapper.appendChild(footer);
-  }
-});
+    // 9. Auto-Inject Site Footer
+    const mainWrapper = document.querySelector(".main-wrapper");
+    if (mainWrapper && !document.querySelector(".site-footer")) {
+      const BUG_FORM_URL = "https://forms.gle";
+      const footer = document.createElement("footer");
+      footer.className = "site-footer";
+      footer.innerHTML = `
+        <span>© 2026 Josephine Fields • Josephine's Math &amp; EE Lab</span>
+        <span>Spot a typo or bug? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
+      `;
+      mainWrapper.appendChild(footer);
+    }
+  });
