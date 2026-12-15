@@ -1,3 +1,4 @@
+//test
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Auto-detect folder depth
   const sidebarScript = document.querySelector('script[src*="sidebar.js"]');
