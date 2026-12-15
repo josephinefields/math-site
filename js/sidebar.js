@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
           children: []
         },
         {
-          title: "STAT 509 (Statistics)",
+          title: "STAT 509 (Statistics For Engineers)",
           href: "pages/math/stat509/stat509.html",
           children: []
         }
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
           children: []
         },
         {
-          title: "ELCT 363 (Microelectronics)",
+          title: "ELCT 363 (Intro to Microelectronics)",
           href: "pages/ee/elct363/elct363.html",
           children: []
         }
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       isTopLevel: true,
       children: [
         {
-          title: "CSCE 212 (Computer Architecture)",
+          title: "CSCE 212 (Intro to Computer Architecture)",
           href: "pages/cs/csce212/csce212.html",
           children: []
         }
@@ -281,12 +281,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. Auto-Inject Site Footer
   const mainWrapper = document.querySelector(".main-wrapper");
   if (mainWrapper && !document.querySelector(".site-footer")) {
-    const BUG_FORM_URL = "https://forms.gle";
+    const BUG_FORM_URL = "https://forms.gle/yg96Gfj4rpz6yGvq7";
     const footer = document.createElement("footer");
     footer.className = "site-footer";
     footer.innerHTML = `
       <span>© 2026 Josephine Fields • Josephine's Math &amp; EE Lab</span>
-      <span>Spot a typo or bug? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
+      <span>Spot an issue? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
     `;
     mainWrapper.appendChild(footer);
   }
