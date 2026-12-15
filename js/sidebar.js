@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ]
         },
         {
-          title: "STAT 509 (Statistics)",
+          title: "STAT 509 (Statistics For Engineers)",
           href: "pages/math/stat509/stat509.html",
           children: []
         }
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
           children: []
         },
         {
-          title: "ELCT 363 (Microelectronics)",
+          title: "ELCT 363 (Intro to Microelectronics)",
           href: "pages/ee/elct363/elct363.html",
           children: []
         }
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
       isTopLevel: true,
       children: [
         {
-          title: "CSCE 212 (Computer Architecture)",
+          title: "CSCE 212 (Intro to Computer Architecture)",
           href: "pages/cs/csce212/csce212.html",
           children: []
         }
