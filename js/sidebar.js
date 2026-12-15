@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                   title: "Thévenin & Norton Equivalents",
-                  href: "pages/ee/elct-review/dc-circuits-review/thevenin-norton-equivalents.html",
+                  href: "pages/ee/elct-review/dc-circuits-review/thevenin-nortan-equivalents.html",
                   children: []
                 },
                 {
