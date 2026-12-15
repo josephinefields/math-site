@@ -744,3 +744,31 @@ canvas {
     padding: 1.25rem 1.5rem;
   }
 }
+
+/* ==========================================================================
+   8. Wolfram-Style Side-Margin Technical Line Art (100% Copyright-Free SVG)
+   ========================================================================== */
+.main-wrapper {
+  position: relative;
+  background-repeat: repeat-y, repeat-y;
+  background-position: left 70px, right 70px;
+  background-size: 170px 560px, 170px 560px;
+  background-image:
+    /* Left Margin: Faint Garnet Math, Calculus & Fractal Line Art */
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='170' height='560' viewBox='0 0 170 560' fill='none' stroke='%2373000a' stroke-opacity='0.08' stroke-width='1.5'%3E%3Cpolygon points='55,30 15,100 95,100'/%3E%3Cpolygon points='55,100 35,65 75,65'/%3E%3Cline x1='25' y1='210' x2='115' y2='210'/%3E%3Cline x1='70' y1='160' x2='70' y2='260'/%3E%3Cpath d='M25,210 Q48,155 70,210 T115,210'/%3E%3Cpath d='M55,320 C42,320 45,355 40,385 C35,415 22,415 22,405'/%3E%3Ccircle cx='85' cy='485' r='36'/%3E%3Cline x1='85' y1='485' x2='112' y2='462'/%3E%3Cpolyline points='104,462 112,462 112,470'/%3E%3C/svg%3E"),
+    /* Right Margin: Faint Black EE Schematic & Waveform Line Art */
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='170' height='560' viewBox='0 0 170 560' fill='none' stroke='%2309090b' stroke-opacity='0.075' stroke-width='1.5'%3E%3Cline x1='55' y1='45' x2='75' y2='45'/%3E%3Cpolyline points='75,45 81,33 91,57 101,33 111,57 121,33 127,45'/%3E%3Cline x1='127' y1='45' x2='148' y2='45'/%3E%3Cpolygon points='75,135 75,195 130,165'/%3E%3Cline x1='52' y1='150' x2='75' y2='150'/%3E%3Cline x1='52' y1='180' x2='75' y2='180'/%3E%3Cline x1='130' y1='165' x2='152' y2='165'/%3E%3Cline x1='95' y1='255' x2='95' y2='285'/%3E%3Cline x1='73' y1='285' x2='117' y2='285'/%3E%3Cline x1='73' y1='297' x2='117' y2='297'/%3E%3Cline x1='95' y1='297' x2='95' y2='327'/%3E%3Cline x1='80' y1='327' x2='110' y2='327'/%3E%3Cline x1='86' y1='334' x2='104' y2='334'/%3E%3Cline x1='92' y1='341' x2='98' y2='341'/%3E%3Cpath d='M55,450 C68,415 82,415 95,450 C108,485 122,485 135,450'/%3E%3Cline x1='50' y1='450' x2='140' y2='450' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+}
+
+/* Keep content cards crisp above the background margins */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Automatically hide side-margin art on narrower screens so it never overlaps cards */
+@media (max-width: 1380px) {
+  .main-wrapper {
+    background-image: none;
+  }
+}
