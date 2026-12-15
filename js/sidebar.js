@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                   title: "Voltage Dividers & Loading",
-                  href: "pages/ee/elct-review/dc-circuits-review/voltage-dividers.html",
+                  href: "pages/ee/elct-review/dc-circuits-review/voltage-dividers-loading.html",
                   children: []
                 },
                 {
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                   title: "Node-Voltage & Mesh Analysis",
-                  href: "pages/ee/elct-review/dc-circuits-review/node-mesh-analysis.html",
+                  href: "pages/ee/elct-review/dc-circuits-review/node-voltage-mesh-analysis.html",
                   children: []
                 },
                 {
@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                   title: "Thévenin & Norton Equivalents",
-                  href: "pages/ee/elct-review/dc-circuits-review/thevenin-norton.html",
+                  href: "pages/ee/elct-review/dc-circuits-review/thevenin-norton-equivalents.html",
                   children: []
                 },
                 {
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                   title: "RC & RL Step Response",
-                  href: "pages/ee/elct-review/dc-circuits-review/rc-rl-transients.html",
+                  href: "pages/ee/elct-review/dc-circuits-review/rc-rl-transient-step-response.html",
                   children: []
                 },
                 {
@@ -110,12 +110,12 @@ document.addEventListener("DOMContentLoaded", () => {
               children: [
                 {
                   title: "Sinusoids, Phase & RMS",
-                  href: "pages/ee/elct-review/ac-circuits-review/sinusoids-rms.html",
+                  href: "pages/ee/elct-review/ac-circuits-review/sinusoids-amplitude-phase-rms.html",
                   children: []
                 },
                 {
                   title: "Phasors & Complex Impedance",
-                  href: "pages/ee/elct-review/ac-circuits-review/phasors-impedance.html",
+                  href: "pages/ee/elct-review/ac-circuits-review/phasors-complex-impedance.html",
                   children: []
                 },
                 {
@@ -135,22 +135,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                   title: "RLC Resonance & Quality Factor",
-                  href: "pages/ee/elct-review/ac-circuits-review/rlc-resonance.html",
+                  href: "pages/ee/elct-review/ac-circuits-review/rlc-circuits-resonance-quality-factor.html",
                   children: []
                 },
                 {
                   title: "AC Power & Power Factor",
-                  href: "pages/ee/elct-review/ac-circuits-review/ac-power.html",
+                  href: "pages/ee/elct-review/ac-circuits-review/ac-power-power-factor-max-power-transfer.html",
                   children: []
                 },
                 {
                   title: "Coupled Circuits & Transformers",
-                  href: "pages/ee/elct-review/ac-circuits-review/transformers.html",
+                  href: "pages/ee/elct-review/ac-circuits-review/magnetically-coupled-circuits-transformers.html",
                   children: []
                 },
                 {
                   title: "Rectifiers & Ripple Filtering",
-                  href: "pages/ee/elct-review/ac-circuits-review/rectifiers-ripple.html",
+                  href: "pages/ee/elct-review/ac-circuits-review/power-supplies-rectifiers-ripple-filtering.html",
                   children: []
                 }
               ]
