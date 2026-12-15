@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
     footer.className = "site-footer";
     footer.innerHTML = `
       <span>© 2026 Josephine Fields • Josephine's Math &amp; EE Lab</span>
-      <span>Spot a typo or bug? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
+      <span>Spot an issue? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
     `;
     mainWrapper.appendChild(footer);
   }

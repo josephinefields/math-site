@@ -10,8 +10,10 @@
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
-  color: #1f2937;
-  background-color: #f9fafb;
+  color: #1e293b;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .app-layout {
@@ -20,29 +22,30 @@ body {
 }
 
 /* ==========================================================================
-   2. Collapsible Left Sidebar
+   2. Collapsible Left Sidebar & Ctrl+F Search Box
    ========================================================================== */
 .sidebar {
-  width: 275px;
-  background-color: #111827;
-  color: #f3f4f6;
-  padding: 1.5rem 1rem;
+  width: 280px;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #f1f5f9;
+  padding: 1.4rem 1rem;
   flex-shrink: 0;
   overflow-x: hidden;
   overflow-y: auto;
+  border-right: 1px solid #334155;
   transition: width 0.25s ease, padding 0.25s ease;
 }
 
-/* Collapsed State */
 .sidebar.collapsed {
   width: 0;
   padding-left: 0;
   padding-right: 0;
+  border-right: none;
 }
 
 .sidebar-header {
-  padding: 0 0.5rem;
-  margin-bottom: 1.25rem;
+  padding: 0 0.4rem;
+  margin-bottom: 1rem;
 }
 
 .sidebar-header a {
@@ -55,16 +58,76 @@ body {
 }
 
 .sidebar-header p {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 0.15rem;
+}
+
+/* Ctrl+F Style Search Input */
+.sidebar-search {
+  position: relative;
+  margin-bottom: 1.1rem;
+  padding: 0 0.25rem;
+}
+
+.sidebar-search input {
+  width: 100%;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border-radius: 8px;
   font-size: 0.85rem;
-  color: #9ca3af;
-  margin-top: 0.2rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sidebar-search input::placeholder {
+  color: #64748b;
+}
+
+.sidebar-search input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.clear-search {
+  display: none;
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.clear-search:hover {
+  color: #ffffff;
+}
+
+.search-mark {
+  background-color: #facc15;
+  color: #0f172a;
+  padding: 0 2px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.no-results {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-align: center;
+  padding: 1rem 0.5rem;
 }
 
 /* ==========================================================================
-   3. Top-Level Subject Rows (Split Link + Separate Arrow Button)
+   3. Top-Level Subject Rows & Multi-Level Dropdowns
    ========================================================================== */
 .nav-group {
-  margin-top: 0.5rem;
+  margin-top: 0.45rem;
 }
 
 .nav-row {
@@ -82,7 +145,7 @@ body {
 .nav-header-link {
   flex: 1;
   min-width: 0;
-  color: #9ca3af;
+  color: #94a3b8;
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -106,7 +169,7 @@ body {
 .arrow-btn {
   background: none;
   border: none;
-  color: #9ca3af;
+  color: #94a3b8;
   padding: 0.5rem 0.55rem;
   cursor: pointer;
   border-radius: 0 6px 6px 0;
@@ -121,57 +184,18 @@ body {
   background-color: rgba(255, 255, 255, 0.12);
 }
 
-/* ==========================================================================
-   4. Nested Course Sub-Dropdowns & Page Links (Option A: Uniform 2nd-Level Weight)
-   ========================================================================== */
 .sub-group {
   margin-top: 0.2rem;
 }
 
-.dropdown-btn {
-  width: 100%;
-  background: none;
-  border: none;
-  color: #9ca3af;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.5rem 0.65rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.65rem;
-  text-align: left;
-  white-space: normal;
-  line-height: 1.35;
-  cursor: pointer;
-  border-radius: 6px;
-}
-
-.dropdown-btn.sub-btn {
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: normal;
-  color: #d1d5db;
-  padding: 0.45rem 0.65rem;
-}
-
-.dropdown-btn:hover,
-.dropdown-btn.sub-btn:hover {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-/* Uniform 2nd-Level Course Headers (With or Without Dropdown Arrows) */
+/* Uniform 2nd-Level Course Headers */
 .sidebar-nav > .nav-group > .dropdown-list > li > a,
 .nav-header-link.sub-link {
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: none;
   letter-spacing: normal;
-  color: #d1d5db;
+  color: #cbd5e1;
   padding: 0.45rem 0.65rem;
 }
 
@@ -180,9 +204,7 @@ body {
   color: #ffffff;
 }
 
-/* Consistent Centered Arrow Icons */
 .arrow,
-.dropdown-btn .arrow,
 .arrow-btn .arrow {
   flex-shrink: 0;
   width: 1rem;
@@ -195,12 +217,10 @@ body {
   transition: transform 0.2s ease;
 }
 
-.arrow-btn.open .arrow,
-.dropdown-btn.open .arrow {
+.arrow-btn.open .arrow {
   transform: rotate(90deg);
 }
 
-/* Dropdown Lists (Hidden by Default) */
 .dropdown-list {
   list-style: none;
   display: none;
@@ -212,18 +232,16 @@ body {
   display: block;
 }
 
-/* Second-Level Nested List Indentation */
 .dropdown-list .dropdown-list {
   padding-left: 0.75rem;
-  border-left: 1px solid #374151;
+  border-left: 1px solid #334155;
   margin-left: 0.5rem;
 }
 
-/* Individual 3rd/4th-Level Page Links */
 .sidebar-nav ul a {
   display: block;
   padding: 0.45rem 0.65rem;
-  color: #d1d5db;
+  color: #cbd5e1;
   text-decoration: none;
   border-radius: 6px;
   margin-bottom: 0.2rem;
@@ -244,7 +262,7 @@ body {
 }
 
 /* ==========================================================================
-   5. Main Content Panel & Top Bar
+   4. Main Wrapper, Top Bar & Hero Banner
    ========================================================================== */
 .main-wrapper {
   flex: 1;
@@ -254,38 +272,228 @@ body {
 }
 
 .top-bar {
-  padding: 0.75rem 1.5rem;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 1.75rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.top-bar-breadcrumb {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .toggle-btn {
-  background-color: #f3f4f6;
-  border: 1px solid #d1d5db;
-  color: #111827;
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .toggle-btn:hover {
-  background-color: #e5e7eb;
+  background-color: #e2e8f0;
 }
 
 .content {
-  max-width: 920px;
+  max-width: 1060px;
   width: 100%;
-  padding: 2rem 2.5rem;
+  margin: 0 auto;
+  padding: 2.25rem 2.5rem;
 }
 
+/* Hero Section */
+.hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 2.25rem 2.5rem;
+  border-radius: 18px;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.25);
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.hero-banner h1 {
+  font-size: 2.15rem;
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+  line-height: 1.2;
+}
+
+.hero-banner p {
+  color: #dbeafe;
+  font-size: 1.02rem;
+  max-width: 680px;
+  margin-bottom: 1.4rem;
+}
+
+.primary-pill-btn {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #1e3a8a;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+/* ==========================================================================
+   5. Wolfram MathWorld / Khan Academy Style Class Bubble Grid
+   ========================================================================== */
+.subject-section {
+  margin-bottom: 2.5rem;
+}
+
+.subject-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.subject-header h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.subject-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.math-dot { background-color: #2563eb; }
+.ee-dot   { background-color: #0d9488; }
+.cs-dot   { background-color: #7c3aed; }
+
+.view-all-link {
+  margin-left: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+}
+
+.bubble-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1.25rem;
+}
+
+.course-bubble {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.5rem 1.35rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.course-bubble:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 26px -6px rgba(15, 23, 42, 0.12);
+}
+
+.bubble-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: transform 0.22s ease;
+}
+
+.course-bubble:hover .bubble-icon {
+  transform: scale(1.08);
+}
+
+/* Subject Color Themes for Bubble Icons & Borders */
+.math-bubble .bubble-icon { background-color: #eff6ff; color: #2563eb; }
+.math-bubble:hover        { border-color: #93c5fd; }
+
+.ee-bubble .bubble-icon   { background-color: #f0fdfa; color: #0d9488; }
+.ee-bubble:hover          { border-color: #5eead4; }
+
+.cs-bubble .bubble-icon   { background-color: #f5f3ff; color: #7c3aed; }
+.cs-bubble:hover          { border-color: #c4b5fd; }
+
+.course-bubble h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
+}
+
+.course-bubble p {
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.bubble-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+/* ==========================================================================
+   6. Individual Visualization Page Containers
+   ========================================================================== */
 .page-header h1 {
   font-size: 2rem;
   margin-bottom: 1rem;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid #e2e8f0;
   padding-bottom: 0.5rem;
 }
 
@@ -304,14 +512,13 @@ body {
   margin-bottom: 0.75rem;
 }
 
-/* Formula / Callout Box */
 .math-box {
   background-color: #ffffff;
   border-left: 4px solid #2563eb;
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.35rem;
   margin-top: 1rem;
-  border-radius: 4px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .math-box ul {
@@ -322,16 +529,13 @@ body {
 .math-box a {
   color: #2563eb;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .math-box a:hover {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   6. Interactive Visualization Controls & Canvas
-   ========================================================================== */
 .controls {
   margin-bottom: 1rem;
   display: flex;
@@ -340,23 +544,20 @@ body {
   gap: 1rem;
 }
 
-.controls label {
-  font-size: 0.95rem;
-}
-
 .live-stats {
   margin-bottom: 0.75rem;
   font-size: 0.95rem;
-  color: #374151;
+  color: #334155;
 }
 
 .canvas-container {
   background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 1rem;
   display: inline-block;
   max-width: 100%;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 canvas {
@@ -366,15 +567,15 @@ canvas {
 }
 
 /* ==========================================================================
-   7. Site Footer
+   7. Site Footer & Responsive Mobile Layout
    ========================================================================== */
 .site-footer {
   margin-top: auto;
   padding: 1.25rem 2.5rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #e2e8f0;
   background-color: #ffffff;
   font-size: 0.88rem;
-  color: #6b7280;
+  color: #64748b;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -392,9 +593,6 @@ canvas {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   8. Responsive Layout for Mobile / Narrow Screens
-   ========================================================================== */
 @media (max-width: 768px) {
   .app-layout {
     flex-direction: column;
@@ -413,6 +611,14 @@ canvas {
 
   .content {
     padding: 1.5rem;
+  }
+
+  .hero-banner {
+    padding: 1.65rem 1.5rem;
+  }
+
+  .hero-banner h1 {
+    font-size: 1.65rem;
   }
 
   .site-footer {
