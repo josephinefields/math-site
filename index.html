@@ -1,293 +1,183 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Auto-detect folder depth
-  const sidebarScript = document.querySelector('script[src*="sidebar.js"]');
-  const scriptSrc = sidebarScript ? sidebarScript.getAttribute("src") : "js/sidebar.js";
-  const rootPrefix = scriptSrc.replace(/js\/sidebar\.js.*$/, "");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Josephine's Math & EE Lab</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
 
-  // 2. Site Map
-  const NAV_TREE = [
-    {
-      title: "Math",
-      href: "pages/math/math.html",
-      isTopLevel: true,
-      children: [
-        {
-          title: "Recursion & Fractals",
-          href: "pages/math/recursion-fractals/recursion-fractals.html",
-          children: [
-            {
-              title: "Sierpinski Triangle",
-              href: "pages/math/recursion-fractals/sierpinski.html",
-              children: []
-            }
-          ]
-        },
-        {
-          title: "MATH 241 (Vector Calculus)",
-          href: "pages/math/math241/math241.html",
-          children: []
-        },
-        {
-          title: "STAT 509 (Statistics)",
-          href: "pages/math/stat509/stat509.html",
-          children: []
-        }
-      ]
-    },
-    {
-      title: "Electrical Engineering",
-      href: "pages/ee/ee.html",
-      isTopLevel: true,
-      children: [
-        {
-          title: "ELCT Review",
-          href: "pages/ee/elct-review/elct-review.html",
-          children: [
-            {
-              title: "DC Circuits Review",
-              href: "pages/ee/elct-review/dc-circuits-review.html",
-              children: []
-            },
-            {
-              title: "AC Circuits Review",
-              href: "pages/ee/elct-review/ac-circuits-review.html",
-              children: []
-            }
-          ]
-        },
-        {
-          title: "ELCT 222 (Signals & Systems)",
-          href: "pages/ee/elct222/elct222.html",
-          children: []
-        },
-        {
-          title: "ELCT 363 (Microelectronics)",
-          href: "pages/ee/elct363/elct363.html",
-          children: []
-        }
-      ]
-    },
-    {
-      title: "Computer Science",
-      href: "pages/cs/cs.html",
-      isTopLevel: true,
-      children: [
-        {
-          title: "CSCE 212 (Computer Architecture)",
-          href: "pages/cs/csce212/csce212.html",
-          children: []
-        }
-      ]
-    }
-  ];
-
-  // 3. Render Sidebar with Search Input
-  const sidebar = document.getElementById("sidebar");
-  const currentPath = window.location.pathname;
-
-  function renderNodes(nodes, depth = 0) {
-    return nodes
-      .map((node) => {
-        const fullHref = `${rootPrefix}${node.href}`;
-        const hasChildren = node.children && node.children.length > 0;
-        const isActive = currentPath.endsWith(`/${node.href}`) || currentPath.endsWith(node.href);
-
-        const isTop = depth === 0;
-        const groupClass = isTop ? "nav-group" : "nav-group sub-group";
-        const rowClass = isTop ? "nav-row" : "nav-row sub-row";
-        const linkClass = `nav-header-link${isTop ? "" : " sub-link"}${isActive ? " active" : ""}`;
-
-        if (hasChildren) {
-          return `
-            <div class="${groupClass}" data-nav-item>
-              <div class="${rowClass}">
-                <a href="${fullHref}" class="${linkClass}" data-title="${node.title}">${node.title}</a>
-                <button class="arrow-btn" type="button" aria-label="Toggle ${node.title} Menu">
-                  <span class="arrow">▸</span>
-                </button>
-              </div>
-              <ul class="dropdown-list">
-                ${node.children.map((child) => `<li data-nav-item>${renderNodes([child], depth + 1)}</li>`).join("")}
-              </ul>
-            </div>
-          `;
-        }
-
-        if (isTop) {
-          return `
-            <div class="${groupClass}" data-nav-item>
-              <div class="${rowClass}">
-                <a href="${fullHref}" class="${linkClass}" data-title="${node.title}">${node.title}</a>
-              </div>
-            </div>
-          `;
-        }
-
-        return `<a href="${fullHref}" class="${isActive ? "active" : ""}" data-title="${node.title}">${node.title}</a>`;
-      })
-      .join("");
-  }
-
-  if (sidebar) {
-    sidebar.innerHTML = `
-      <div class="sidebar-header">
-        <a href="${rootPrefix}index.html">Josephine's Math &amp; EE Lab</a>
-        <p>Interactive Visualizations</p>
+    <div class="main-wrapper">
+      <div class="top-bar">
+        <button id="toggleSidebar" class="toggle-btn" aria-label="Toggle Sidebar">
+          ☰ Menu
+        </button>
+        <span class="top-bar-breadcrumb">Home / Course Explorer</span>
       </div>
-      <div class="sidebar-search">
-        <input type="text" id="sidebarSearchInput" placeholder="Search topics (Ctrl+F style)..." autocomplete="off" />
-        <button type="button" id="clearSearchBtn" class="clear-search" title="Clear search">✕</button>
-      </div>
-      <nav class="sidebar-nav" id="sidebarNav">
-        ${renderNodes(NAV_TREE)}
-      </nav>
-      <p id="noResultsMsg" class="no-results" style="display: none;">No matching topics found.</p>
-    `;
-  }
 
-  // 4. Main Sidebar Collapse / Expand
-  const toggleBtn = document.getElementById("toggleSidebar");
-  if (sidebar && toggleBtn) {
-    if (sessionStorage.getItem("sidebarCollapsed") === "true") {
-      sidebar.classList.add("collapsed");
-    }
+      <main class="content">
+        <section class="hero-banner" style="background-color: #1e3a8a;">
+          <div class="hero-badge">University of South Carolina • EE &amp; CS Portfolio</div>
+          <h1>Josephine's Math &amp; EE Lab</h1>
+          <p>
+            An interactive reference hub bridging multivariable calculus, discrete recursion,
+            computer architecture, and circuit analysis through real-time HTML5 Canvas simulations.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/math/recursion-fractals/sierpinski.html" class="primary-pill-btn">
+              Explore Live Simulation: Sierpinski Triangle →
+            </a>
+          </div>
+        </section>
 
-    toggleBtn.addEventListener("click", () => {
-      sidebar.classList.toggle("collapsed");
-      sessionStorage.setItem("sidebarCollapsed", sidebar.classList.contains("collapsed"));
-    });
-  }
+        <!-- MATHEMATICS BUBBLE GRID -->
+        <section class="subject-section">
+          <div class="subject-header">
+            <span class="subject-dot math-dot"></span>
+            <h2>Mathematics</h2>
+            <a href="pages/math/math.html" class="view-all-link">View Math Hub →</a>
+          </div>
 
-  // 5. Dropdown Toggles & Session Memory
-  const savedMenus = JSON.parse(sessionStorage.getItem("openSidebarMenus") || "[]");
-  const openSet = new Set(savedMenus);
+          <div class="bubble-grid">
+            <a href="pages/math/recursion-fractals/recursion-fractals.html" class="course-bubble math-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="32,8 8,54 56,54" />
+                  <polygon points="32,54 20,31 44,31" />
+                </svg>
+              </div>
+              <h3>Recursion &amp; Fractals</h3>
+              <p>Self-similar geometry, midpoint subdivision, and exponential area decay.</p>
+              <span class="bubble-tag">1 Live Simulation</span>
+            </a>
 
-  function saveOpenMenus() {
-    sessionStorage.setItem("openSidebarMenus", JSON.stringify([...openSet]));
-  }
+            <a href="pages/math/math241/math241.html" class="course-bubble math-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="28" y1="36" x2="28" y2="10" />
+                  <line x1="28" y1="36" x2="54" y2="36" />
+                  <line x1="28" y1="36" x2="12" y2="52" />
+                  <line x1="28" y1="36" x2="48" y2="16" stroke-dasharray="3 3" />
+                  <polyline points="42,16 48,16 48,22" />
+                </svg>
+              </div>
+              <h3>MATH 241</h3>
+              <p>Vector Calculus: 3D vectors, partial derivatives, gradients, and line integrals.</p>
+              <span class="bubble-tag">Vector Calculus</span>
+            </a>
 
-  function restoreSessionMenus() {
-    document.querySelectorAll(".arrow-btn").forEach((btn, index) => {
-      const navRow = btn.parentElement;
-      const list = navRow ? navRow.nextElementSibling : null;
-      if (!list) return;
+            <a href="pages/math/stat509/stat509.html" class="course-bubble math-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="8" y1="50" x2="56" y2="50" />
+                  <path d="M10,50 C20,50 24,14 32,14 C40,14 44,50 54,50" />
+                </svg>
+              </div>
+              <h3>STAT 509</h3>
+              <p>Statistics for Engineers: probability distributions, sampling, and regression.</p>
+              <span class="bubble-tag">Engineering Stats</span>
+            </a>
+          </div>
+        </section>
 
-      const menuKey = navRow.querySelector("a")?.getAttribute("href") || `menu-${index}`;
-      const hasActiveLink = navRow.querySelector("a.active") || list.querySelector("a.active");
+        <!-- ELECTRICAL ENGINEERING BUBBLE GRID -->
+        <section class="subject-section">
+          <div class="subject-header">
+            <span class="subject-dot ee-dot"></span>
+            <h2>Electrical Engineering</h2>
+            <a href="pages/ee/ee.html" class="view-all-link">View EE Hub →</a>
+          </div>
 
-      const shouldOpen = openSet.has(menuKey) || hasActiveLink;
-      btn.classList.toggle("open", !!shouldOpen);
-      list.classList.toggle("open", !!shouldOpen);
-      if (shouldOpen) {
-        openSet.add(menuKey);
-      }
-    });
-    saveOpenMenus();
-  }
+          <div class="bubble-grid">
+            <a href="pages/ee/elct-review/dc-circuits-review.html" class="course-bubble ee-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="6" y1="32" x2="16" y2="32" />
+                  <polyline points="16,32 20,22 26,42 32,22 38,42 44,22 48,32" />
+                  <line x1="48" y1="32" x2="58" y2="32" />
+                </svg>
+              </div>
+              <h3>DC Circuits Review</h3>
+              <p>Ohm's Law, KCL/KVL, voltage dividers, Thévenin equivalents, and RC transients.</p>
+              <span class="bubble-tag">ELCT 102 Foundations</span>
+            </a>
 
-  document.querySelectorAll(".arrow-btn").forEach((btn, index) => {
-    const navRow = btn.parentElement;
-    const list = navRow ? navRow.nextElementSibling : null;
-    if (!list) return;
+            <a href="pages/ee/elct-review/ac-circuits-review.html" class="course-bubble ee-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="6" y1="32" x2="58" y2="32" stroke-opacity="0.35" />
+                  <path d="M8,32 C16,10 24,10 32,32 C40,54 48,54 56,32" />
+                </svg>
+              </div>
+              <h3>AC Circuits Review</h3>
+              <p>Phasors, complex impedance, passive filters, Bode plots, and resonance.</p>
+              <span class="bubble-tag">ELCT 221 Foundations</span>
+            </a>
 
-    const menuKey = navRow.querySelector("a")?.getAttribute("href") || `menu-${index}`;
+            <a href="pages/ee/elct222/elct222.html" class="course-bubble ee-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="10,14 10,50 56,50" />
+                  <path d="M10,22 L30,22 L52,46" />
+                </svg>
+              </div>
+              <h3>ELCT 222</h3>
+              <p>Signals &amp; Systems: convolution, Fourier series, and frequency-domain filtering.</p>
+              <span class="bubble-tag">Signals &amp; Systems</span>
+            </a>
 
-    btn.addEventListener("click", () => {
-      const isNowOpen = btn.classList.toggle("open");
-      list.classList.toggle("open", isNowOpen);
+            <a href="pages/ee/elct363/elct363.html" class="course-bubble ee-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="18,14 18,50 50,32" />
+                  <line x1="8" y1="24" x2="18" y2="24" />
+                  <line x1="8" y1="40" x2="18" y2="40" />
+                  <line x1="50" y1="32" x2="58" y2="32" />
+                </svg>
+              </div>
+              <h3>ELCT 363</h3>
+              <p>Intro to Microelectronics: diodes, MOSFET switching, and op-amp circuits.</p>
+              <span class="bubble-tag">Microelectronics</span>
+            </a>
+          </div>
+        </section>
 
-      if (isNowOpen) {
-        openSet.add(menuKey);
-      } else {
-        openSet.delete(menuKey);
-      }
-      saveOpenMenus();
-    });
-  });
+        <!-- COMPUTER SCIENCE BUBBLE GRID -->
+        <section class="subject-section">
+          <div class="subject-header">
+            <span class="subject-dot cs-dot"></span>
+            <h2>Computer Science</h2>
+            <a href="pages/cs/cs.html" class="view-all-link">View CS Hub →</a>
+          </div>
 
-  restoreSessionMenus();
+          <div class="bubble-grid">
+            <a href="pages/cs/csce212/csce212.html" class="course-bubble cs-bubble">
+              <div class="bubble-icon">
+                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <rect x="18" y="18" width="28" height="28" rx="4" />
+                  <line x1="24" y1="10" x2="24" y2="18" />
+                  <line x1="40" y1="10" x2="40" y2="18" />
+                  <line x1="24" y1="46" x2="24" y2="54" />
+                  <line x1="40" y1="46" x2="40" y2="54" />
+                  <line x1="10" y1="26" x2="18" y2="26" />
+                  <line x1="10" y1="38" x2="18" y2="38" />
+                  <line x1="46" y1="26" x2="54" y2="26" />
+                  <line x1="46" y1="38" x2="54" y2="38" />
+                </svg>
+              </div>
+              <h3>CSCE 212</h3>
+              <p>Computer Architecture: binary/hex representations, registers, and datapaths.</p>
+              <span class="bubble-tag">Architecture</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
-  // 6. Live Ctrl+F Style Search Filter
-  const searchInput = document.getElementById("sidebarSearchInput");
-  const clearSearchBtn = document.getElementById("clearSearchBtn");
-  const noResultsMsg = document.getElementById("noResultsMsg");
-
-  function escapeRegExp(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim();
-      const lowerQuery = query.toLowerCase();
-      clearSearchBtn.style.display = query ? "block" : "none";
-
-      const allLinks = document.querySelectorAll("#sidebarNav a[data-title]");
-      const allItems = document.querySelectorAll("#sidebarNav [data-nav-item]");
-
-      if (!query) {
-        allLinks.forEach((link) => {
-          link.innerHTML = link.getAttribute("data-title");
-        });
-        allItems.forEach((item) => {
-          item.style.display = "";
-        });
-        noResultsMsg.style.display = "none";
-        restoreSessionMenus();
-        return;
-      }
-
-      allItems.forEach((item) => {
-        item.style.display = "none";
-      });
-
-      let matchCount = 0;
-      const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
-
-      allLinks.forEach((link) => {
-        const originalTitle = link.getAttribute("data-title");
-        if (originalTitle.toLowerCase().includes(lowerQuery)) {
-          matchCount++;
-          link.innerHTML = originalTitle.replace(regex, `<mark class="search-mark">$1</mark>`);
-
-          let parent = link.parentElement;
-          while (parent && parent.id !== "sidebarNav") {
-            if (parent.hasAttribute("data-nav-item")) {
-              parent.style.display = "";
-            }
-            if (parent.classList.contains("dropdown-list")) {
-              parent.classList.add("open");
-              const prevRow = parent.previousElementSibling;
-              const arrowBtn = prevRow ? prevRow.querySelector(".arrow-btn") : null;
-              if (arrowBtn) arrowBtn.classList.add("open");
-            }
-            parent = parent.parentElement;
-          }
-        } else {
-          link.innerHTML = originalTitle;
-        }
-      });
-
-      noResultsMsg.style.display = matchCount === 0 ? "block" : "none";
-    });
-
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchInput.dispatchEvent(new Event("input"));
-      searchInput.focus();
-    });
-  }
-
-  // 7. Auto-Inject Site Footer
-  const mainWrapper = document.querySelector(".main-wrapper");
-  if (mainWrapper && !document.querySelector(".site-footer")) {
-    const BUG_FORM_URL = "https://forms.gle";
-    const footer = document.createElement("footer");
-    footer.className = "site-footer";
-    footer.innerHTML = `
-      <span>© 2026 Josephine Fields • Josephine's Math &amp; EE Lab</span>
-      <span>Spot a typo or bug? <a href="${BUG_FORM_URL}" target="_blank" rel="noopener noreferrer">Report a Bug →</a></span>
-    `;
-    mainWrapper.appendChild(footer);
-  }
-});
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
