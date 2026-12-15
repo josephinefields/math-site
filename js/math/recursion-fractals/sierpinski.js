@@ -10,9 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const triangleCountEl = document.getElementById("triangleCount");
   const areaPercentEl = document.getElementById("areaPercent");
 
+  const DEFAULT_DEPTH = 4;
+  const DEFAULT_COLOR = "#73000a";
+
   const state = {
-    depth: 4,
-    color: "#2563eb",
+    depth: DEFAULT_DEPTH,
+    color: DEFAULT_COLOR,
   };
 
   function drawFilledTriangle(p1, p2, p3, color) {
@@ -83,10 +86,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   resetBtn.addEventListener("click", () => {
-    state.depth = 4;
-    state.color = "#2563eb";
-    depthSlider.value = state.depth;
-    colorPicker.value = state.color;
+    state.depth = DEFAULT_DEPTH;
+    state.color = DEFAULT_COLOR;
+    depthSlider.value = DEFAULT_DEPTH;
+    colorPicker.value = DEFAULT_COLOR;
     render();
   });
 
